@@ -424,7 +424,7 @@
                   </svg>
                 </a>
                 <a
-                  href="https://www.linkedin.com/search/results/all/?keywords=Khemraj%20Netam"
+                  href="https://www.linkedin.com/in/khemraj-netam-b9006b446/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
@@ -1481,7 +1481,7 @@
 
               <!-- LinkedIn Card -->
               <a
-                href="https://www.linkedin.com/search/results/all/?keywords=Khemraj%20Netam"
+                href="https://www.linkedin.com/in/khemraj-netam-b9006b446/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="glass-card p-5 rounded-2xl flex items-center gap-4 hover:border-blue-400/40 transition-colors group"
@@ -1556,7 +1556,7 @@
                     GitHub
                   </a>
                   <a
-                    href="https://www.linkedin.com/search/results/all/?keywords=Khemraj%20Netam"
+                    href="https://www.linkedin.com/in/khemraj-netam-b9006b446/"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
@@ -1644,18 +1644,10 @@
                   <i data-lucide="send" class="w-4 h-4"></i>
                   <span>Send Message</span>
                 </button>
-
-                <!-- Inline Confirmation Message Box (No alert()) -->
-                <div
-                  id="form-feedback"
-                  class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-2.5"
-                >
-                  <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
-                  <span id="form-feedback-text"
-                    >Thank you! Your message has been sent to Khemraj
-                    Netam.</span
-                  >
-                </div>
+                <p class="text-xs text-slate-400">
+                  Gmail will open with your message filled in. Review it and
+                  click Send to deliver it.
+                </p>
               </form>
             </div>
           </div>
@@ -1691,7 +1683,7 @@
             </svg>
           </a>
           <a
-            href="https://www.linkedin.com/search/results/all/?keywords=Khemraj%20Netam"
+            href="https://www.linkedin.com/in/khemraj-netam-b9006b446/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -1956,15 +1948,24 @@
 
       // 7. Contact Form Submission Handler
       const contactForm = document.getElementById("contact-form");
-      const formFeedback = document.getElementById("form-feedback");
-      const formFeedbackText = document.getElementById("form-feedback-text");
 
       contactForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const name = document.getElementById("sender-name").value.trim();
-        formFeedbackText.textContent = `Thank you, ${name}! Your message has been received. Khemraj Netam will get back to you soon.`;
-        formFeedback.classList.remove("hidden");
-        contactForm.reset();
+        const formData = new FormData(contactForm);
+        const name = formData.get("name").toString().trim();
+        const email = formData.get("email").toString().trim();
+        const message = formData.get("message").toString().trim();
+        const composeUrl = new URL("https://mail.google.com/mail/");
+
+        composeUrl.search = new URLSearchParams({
+          view: "cm",
+          fs: "1",
+          to: "rjkhemrajnetam45@gmail.com",
+          su: `Portfolio message from ${name}`,
+          body: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+        }).toString();
+
+        window.location.assign(composeUrl.toString());
       });
 
       // 8. Project Preview Modal Data & Controls
